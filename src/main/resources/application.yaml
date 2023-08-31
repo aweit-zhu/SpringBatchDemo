@@ -17,3 +17,9 @@ spring:
       hibernate:
         format_sql: true
     database-platform: org.hibernate.dialect.MySQL8Dialect
+    
+sftp:
+  host: 172.22.103.117
+  port: 2222
+  username: user
+  password: password

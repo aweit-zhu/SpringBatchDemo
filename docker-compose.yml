@@ -25,3 +25,12 @@ services:
       - 8989:80
     depends_on:
       - mysql
+
+  sftp-server:
+    image: atmoz/sftp
+    volumes:
+      - ./sftp:/home/user/upload
+    ports:
+      - "172.22.103.117:2222:22"
+    environment:
+      - SFTP_USERS=user:password:1001
