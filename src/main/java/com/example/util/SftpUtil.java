@@ -15,7 +15,7 @@ import com.jcraft.jsch.Session;
 import com.jcraft.jsch.SftpException;
 
 public class SftpUtil {
-	
+
 	private final String host;
 	private final int port;
 	private final String username;
@@ -59,25 +59,25 @@ public class SftpUtil {
 		channel.disconnect();
 		session.disconnect();
 	}
-	
-    public static Resource[] getResources(ChannelSftp channelSftp, String remoteFolderPath) throws IOException {
-        List<Resource> resourceList = new ArrayList<>();
-        try {
-            channelSftp.cd(remoteFolderPath);
-            @SuppressWarnings("unchecked")
-            List<ChannelSftp.LsEntry> lsEntries = channelSftp.ls(".");
-            for (ChannelSftp.LsEntry entry : lsEntries) {
-                if (!entry.getAttrs().isDir()) {
-                    InputStream inputStream = channelSftp.get(entry.getFilename());
-                    Resource resource = new InputStreamResource(inputStream);
-                    resourceList.add(resource);
-                }
-            }
-        } catch (SftpException e) {
-            throw new IOException("Failed to retrieve resources from the SFTP server", e);
-        }
-        return resourceList.toArray(new Resource[0]);
-    }
+
+	public static Resource[] getResources(ChannelSftp channelSftp, String remoteFolderPath) throws IOException {
+		List<Resource> resourceList = new ArrayList<>();
+		try {
+			channelSftp.cd(remoteFolderPath);
+			@SuppressWarnings("unchecked")
+			List<ChannelSftp.LsEntry> lsEntries = channelSftp.ls(".");
+			for (ChannelSftp.LsEntry entry : lsEntries) {
+				if (!entry.getAttrs().isDir()) {
+					InputStream inputStream = channelSftp.get(entry.getFilename());
+					Resource resource = new InputStreamResource(inputStream);
+					resourceList.add(resource);
+				}
+			}
+		} catch (SftpException e) {
+			throw new IOException("Failed to retrieve resources from the SFTP server", e);
+		}
+		return resourceList.toArray(new Resource[0]);
+	}
 
 	public static void main(String[] args) throws IOException, JSchException, SftpException {
 		String host = "172.22.103.117";
