@@ -31,3 +31,7 @@ build/
 
 ### VS Code ###
 .vscode/
+
+# docker compose 掛載的資料
+/data/
+/sftp/

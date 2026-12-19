@@ -19,7 +19,7 @@ spring:
     database-platform: org.hibernate.dialect.MySQL8Dialect
     
 sftp:
-  host: 172.22.103.117
+  host: localhost
   port: 2222
   username: user
   password: password

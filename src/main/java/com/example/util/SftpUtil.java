@@ -80,7 +80,7 @@ public class SftpUtil {
 	}
 
 	public static void main(String[] args) throws IOException, JSchException, SftpException {
-		String host = "172.22.103.117";
+		String host = "localhost";
 		int port = 2222;
 		String username = "user";
 		String password = "password";
